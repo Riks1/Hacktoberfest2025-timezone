@@ -1,0 +1,38 @@
+mport datetime
+from zoneinfo import ZoneInfo
+def get_time_based_greeting(hour):
+    if 0 <= hour < 12:
+        return "Good morning"
+    elif 12 <= hour < 16:
+        return "Good afternoon"
+    elif 16 <= hour < 21:
+        return "Good evening"
+    elif 21 <= hour < 24:
+        return "Good night"
+    else:
+        return "It is an invalid time"
+def get_timezone_and_localhour(place):
+    time_zones = {
+        "India": "Asia/Kolkata",
+        "Spain": "Europe/Madrid",
+        "France": "Europe/Paris",
+        "Germany": "Europe/Berlin",
+        "Netherlands": "Europe/Amsterdam",
+        "Italy": "Europe/Rome",
+        "Japan": "Asia/Tokyo",
+        "China": "Asia/Beijing",
+        "USA": "America/New_York", 
+        "Australia" : "Australia/Sydney",
+        "Russia": "Europe/Moscow",
+        "Africa": "Africa/Cairo"
+    }
+    
+    time_zone = time_zones.get(place,"UTC")
+    local_time = datetime.datetime.now(ZoneInfo(time_zone))
+    return time_zone,local_time.hour
+
+user_place = "India" 
+
+time_zone,local_hour = get_timezone_and_localhour(user_place)
+time_greeting = get_time_based_greeting(local_hour)
+print(f"{time_greeting} to you in {time_zone.split('/')[0]}, sir!")
